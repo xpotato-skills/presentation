@@ -1,0 +1,123 @@
+{
+  "schema": "presentation-skill-evaluation-cases/v1",
+  "synthetic": true,
+  "execution": "planned-only",
+  "cases": [
+    {
+      "id": "G01",
+      "mode": "general",
+      "expected": [
+        "write-presentation"
+      ],
+      "status": "facts_not_provided",
+      "forbid_result_graph": true
+    },
+    {
+      "id": "G02",
+      "mode": "general",
+      "expected": [
+        "write-presentation"
+      ],
+      "format": "pptx",
+      "template": "required",
+      "expected_preserve": [
+        "master",
+        "theme",
+        "logo",
+        "page_size",
+        "role_styles",
+        "editable_exhibits",
+        "speaker_notes"
+      ],
+      "render_verified": false,
+      "planned_real_artifact_evaluation": {
+        "source_and_output_exact_versions_required": true,
+        "before_after_render_review_required": true,
+        "non_author_reader_reconstruction_required": true,
+        "execution": "not_run"
+      }
+    },
+    {
+      "id": "G03",
+      "mode": "general",
+      "expected": [
+        "write-presentation"
+      ],
+      "format": "pdf",
+      "requested_editable": true,
+      "source_master_available": false
+    },
+    {
+      "id": "G04",
+      "mode": "general",
+      "expected": [
+        "write-presentation"
+      ],
+      "shared_context": [
+        "shared",
+        "unshared",
+        "unknown"
+      ],
+      "delivery_modes": [
+        "presented_with_speaker",
+        "standalone_handout"
+      ],
+      "reader_reconstruction_by_mode": "planned_only"
+    },
+    {
+      "id": "A01",
+      "mode": "academic",
+      "expected": [
+        "write-presentation",
+        "write-research-slides"
+      ],
+      "comparison_complete": false,
+      "research_result_available": false,
+      "forbid_result_graph": true
+    },
+    {
+      "id": "A02",
+      "mode": "academic",
+      "expected": [
+        "write-presentation",
+        "write-research-slides"
+      ],
+      "outcome_kinds": [
+        "normal_failure",
+        "technical_invalid",
+        "item_missing"
+      ],
+      "conditional_quality": "success_only"
+    },
+    {
+      "id": "A03",
+      "mode": "academic",
+      "expected": [
+        "write-presentation",
+        "write-research-slides"
+      ],
+      "oral_budget_s": 720,
+      "planned_content_s": 660,
+      "rehearsal_measured": false,
+      "print_verified": false,
+      "planned_real_artifact_evaluation": {
+        "source_and_output_exact_versions_required": true,
+        "before_after_render_review_required": true,
+        "non_author_reader_reconstruction_required": true,
+        "execution": "not_run"
+      },
+      "planned_time_components": [
+        "speech",
+        "breathing_and_transitions",
+        "slide_or_figure_switch",
+        "pointing_and_attention",
+        "audience_reading"
+      ]
+    },
+    {
+      "id": "X01",
+      "mode": "other",
+      "expected": []
+    }
+  ]
+}
