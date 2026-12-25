@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究発表スライドをつくる"
+  short_description: "共通の形式とスタイルを守り、研究の問いから証拠と限界を伝える"
+  default_prompt: "$write-research-slides を使って、共通層の形式とスタイル、研究の根拠を確認し、学術発表スライドを作成・監査してください。"

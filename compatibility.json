@@ -1,0 +1,23 @@
+{
+  "schema": "presentation-skill-compatibility/v1",
+  "distribution_status": "source_only_not_released",
+  "proposed_pair": {
+    "write-presentation": "0.1.0",
+    "write-research-slides": "0.2.0"
+  },
+  "dependency": {
+    "specialization": "write-research-slides",
+    "base": "write-presentation",
+    "required": true,
+    "entrypoint": "skills/write-presentation/SKILL.md"
+  },
+  "evaluation_status": {
+    "package_reference_and_version_checks": "intended_static_check",
+    "actual_host_installation": "not_run",
+    "actual_ai_environment_automatic_selection": "not_run",
+    "actual_slide_render": "not_run",
+    "actual_real_artifact_compatibility": "not_run",
+    "independent_reader_reconstruction": "not_run",
+    "official_release": "not_released"
+  }
+}
