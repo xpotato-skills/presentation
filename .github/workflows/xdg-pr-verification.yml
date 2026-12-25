@@ -1,0 +1,105 @@
+name: XDG skill PR evidence
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Record the checked-out test merge
+        shell: /usr/bin/python3 -I {0}
+        run: |
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          if (os.environ["GITHUB_EVENT_NAME"] != "pull_request"
+                  or os.environ["GITHUB_REPOSITORY"] != "xpotato-skills/presentation"
+                  or int(os.environ["GITHUB_REPOSITORY_ID"]) != 1511307191
+                  or int(os.environ["GITHUB_REPOSITORY_OWNER_ID"]) != 360713073
+                  or type(event["repository"]["id"]) is not int
+                  or event["repository"]["id"] != 1511307191
+                  or type(event["repository"]["owner"]["id"]) is not int
+                  or event["repository"]["owner"]["id"] != 360713073):
+              raise SystemExit("wrong repository, owner or event")
+          pr = event["pull_request"]
+          base, head = pr["base"]["sha"], pr["head"]["sha"]
+          number, pull_id = event["number"], pr["id"]
+          if (type(number) is not int or number <= 0
+                  or type(pr["number"]) is not int or pr["number"] != number
+                  or type(pull_id) is not int or pull_id <= 0 or pr["state"] != "open"
+                  or pr["base"]["ref"] != "main"
+                  or type(pr["base"]["repo"]["id"]) is not int or pr["base"]["repo"]["id"] != 1511307191
+                  or type(pr["head"]["repo"]["id"]) is not int or pr["head"]["repo"]["id"] != 1511307191):
+              raise SystemExit("wrong PR identity, target or same-repository scope")
+          merge_ref = f"refs/pull/{number}/merge"
+          workflow_ref = f"{os.environ['GITHUB_REPOSITORY']}/.github/workflows/xdg-pr-verification.yml@{merge_ref}"
+          if (os.environ["GITHUB_REF"] != merge_ref
+                  or os.environ["GITHUB_WORKFLOW_REF"] != workflow_ref
+                  or os.environ["GITHUB_WORKFLOW_SHA"] != os.environ["GITHUB_SHA"]
+                  or os.environ["GITHUB_JOB"] != "verify"
+                  or os.environ["RUNNER_OS"] != "Linux"
+                  or os.environ["RUNNER_ENVIRONMENT"] != "github-hosted"
+                  or int(os.environ["GITHUB_RUN_ID"]) <= 0 or int(os.environ["GITHUB_RUN_ATTEMPT"]) <= 0):
+              raise SystemExit("wrong workflow, run attempt or runner")
+          actual = subprocess.check_output(
+              ["git", "--no-replace-objects", "rev-list", "--parents", "-1", "HEAD"],
+              text=True,
+          ).split()
+          if actual != [os.environ["GITHUB_SHA"], base, head]:
+              raise SystemExit("wrong tested commit or ordered parents")
+          for parent in (base, head):
+              subprocess.check_call(["git", "--no-replace-objects", "cat-file", "-e", parent + "^{commit}"])
+          evidence = {
+              "schema": "xdg.github-ci-capture.v1",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "repository_id": int(os.environ["GITHUB_REPOSITORY_ID"]),
+              "repository_owner_id": int(os.environ["GITHUB_REPOSITORY_OWNER_ID"]),
+              "pull_number": number,
+              "pull_id": pull_id,
+              "tested_sha": actual[0],
+              "parents": actual[1:],
+              "base_sha": base,
+              "head_sha": head,
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+              "job": os.environ["GITHUB_JOB"],
+              "runner_os": os.environ["RUNNER_OS"],
+              "runner_environment": os.environ["RUNNER_ENVIRONMENT"],
+          }
+          with (Path(os.environ["RUNNER_TEMP"]) / "pr-merge.json").open("x", encoding="utf-8") as out:
+              json.dump(evidence, out)
+      - name: Upload test merge evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr-merge-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr-merge.json
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: '0.13.13'
+          python-version: '3.12'
+      - name: Execute the declared PR verification plan
+        run: |
+          uv tool run --python 3.12 --from "git+https://github.com/xpotato-dev/xpotato-dev-governance.git@f76390cd24beb17fdaaec54d02da8b92dd114742" xdg --root . verify --stage pr --output "$RUNNER_TEMP/xdg-verification"
+      - name: Retain verification report and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: xdg-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/xdg-verification/
+          if-no-files-found: error
+          retention-days: 7
