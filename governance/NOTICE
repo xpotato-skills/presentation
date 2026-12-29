@@ -1,0 +1,13 @@
+Xpotato Development Governance (XDG)
+Copyright 2026 Xpotato1024 and XDG contributors
+
+Licensed under the Apache License, Version 2.0. See governance/LICENSE.
+
+Upstream source: https://github.com/xpotato-dev/xpotato-dev-governance/tree/v0.4.6
+Upstream commit: f76390cd24beb17fdaaec54d02da8b92dd114742
+
+Scope: governance/framework.json and the reusable records in governance/records/ other than REQ-PROJECT.json are derived from the XDG v0.4.6 bootstrap export.
+Modifications: framework.json is serialized in the official canonical bootstrap form; its project model catalog is reset to unconfigured with no candidates, sources or resident product examples. The reusable record files are unchanged upstream bytes.
+The project-specific project.json, continuity.json and records/REQ-PROJECT.json follow the upstream XDG schema but describe this presentation package; original project-specific content is under the repository's AGPL-3.0-only terms. Any upstream-derived portions retain their applicable Apache-2.0 terms.
+
+This scoped notice does not change the presentation skills' LICENSE, NOTICE, or OUTPUT-PERMISSION.md, or grant any external authority. Initial registry proposal only; not an accepted or installed host policy.

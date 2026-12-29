@@ -1,0 +1,4 @@
+interface:
+  display_name: "発表スライドをつくる"
+  short_description: "指定形式とスタイルを守り、根拠が伝わる発表資料をつくる"
+  default_prompt: "$write-presentation を使って、発表条件、指定形式、スタイル基準を確認し、スライドを制作・監査してください。"

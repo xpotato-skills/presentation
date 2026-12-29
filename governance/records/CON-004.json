@@ -1,0 +1,16 @@
+{
+  "id": "CON-004",
+  "kind": "contract",
+  "status": "active",
+  "scope": [
+    "runtime",
+    "verification"
+  ],
+  "depends_on": [
+    "POL-007"
+  ],
+  "data": {
+    "ref": "framework#/continuity/termination"
+  },
+  "bootstrap": true
+}
